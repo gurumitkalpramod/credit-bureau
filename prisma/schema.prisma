@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id           String        @id @default(cuid())
+  name         String
+  slug         String        @unique
+  hospitals    Hospital[]
+  distributors Distributor[]
+  incidents    Incident[]
+  createdAt    DateTime      @default(now())
+}
+
+model Distributor {
+  id                  String           @id @default(cuid())
+  phone               String           @unique
+  name                String
+  cityId              String
+  city                City             @relation(fields: [cityId], references: [id])
+  membershipStatus    MembershipStatus @default(FREE)
+  membershipExpiresAt DateTime?
+  accountTrusted      Boolean          @default(false)
+  submissionCount     Int              @default(0)
+  incidents           Incident[]
+  payments            Payment[]
+  submissionLogs      SubmissionLog[]
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+}
+
+model Hospital {
+  id            String     @id @default(cuid())
+  canonicalName String
+  aliases       String[]
+  gstNumber     String?    @unique
+  cityId        String
+  city          City       @relation(fields: [cityId], references: [id])
+  incidents     Incident[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([cityId])
+}
+
+model Incident {
+  id            String         @id @default(cuid())
+  distributorId String
+  distributor   Distributor    @relation(fields: [distributorId], references: [id])
+  hospitalId    String
+  hospital      Hospital       @relation(fields: [hospitalId], references: [id])
+  cityId        String
+  city          City           @relation(fields: [cityId], references: [id])
+  amount        Float
+  invoiceNumber String
+  daysOverdue   Int
+  chequeBounce  Boolean        @default(false)
+  status        IncidentStatus @default(PENDING_REVIEW)
+  disputes      Dispute[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([hospitalId])
+  @@index([distributorId])
+  @@index([cityId])
+  @@index([status])
+}
+
+model Dispute {
+  id                 String        @id @default(cuid())
+  incidentId         String
+  incident           Incident      @relation(fields: [incidentId], references: [id])
+  submittedByPhone   String
+  hospitalGst        String
+  hospitalResponse   String        @db.Text
+  verificationMethod String?
+  verifiedAt         DateTime?
+  adminVerifiedBy    String?
+  status             DisputeStatus @default(PENDING)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+}
+
+model Payment {
+  id                String      @id @default(cuid())
+  distributorId     String
+  distributor       Distributor @relation(fields: [distributorId], references: [id])
+  razorpayPaymentId String      @unique
+  amount            Float
+  processedAt       DateTime    @default(now())
+}
+
+model SubmissionLog {
+  id            String      @id @default(cuid())
+  distributorId String
+  distributor   Distributor @relation(fields: [distributorId], references: [id])
+  date          DateTime    @db.Date
+  count         Int         @default(1)
+
+  @@unique([distributorId, date])
+}
+
+model OtpCode {
+  id        String    @id @default(cuid())
+  phone     String
+  code      String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([phone])
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum MembershipStatus {
+  FREE
+  ACTIVE
+  LAPSED
+}
+
+enum IncidentStatus {
+  PENDING_REVIEW
+  ACTIVE
+  CONTESTED
+  RESOLVED_PAID
+  RESOLVED_PARTIAL
+  ARCHIVED
+}
+
+enum DisputeStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
