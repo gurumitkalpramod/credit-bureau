@@ -19,7 +19,8 @@ model City {
 
 model Distributor {
   id                  String           @id @default(cuid())
-  phone               String           @unique
+  phone               String           @unique @default("")
+  email               String?          @unique
   name                String
   cityId              String
   city                City             @relation(fields: [cityId], references: [id])
