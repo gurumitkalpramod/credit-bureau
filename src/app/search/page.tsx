@@ -60,7 +60,7 @@ export default function SearchPage() {
     <main className="min-h-screen px-4 py-8">
       <div className="max-w-2xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Search Hospital / ఆసుపత్రి వెతుకు</h1>
+          <h1 className="text-2xl font-bold">Search Hospital</h1>
           <p className="text-gray-500 text-sm mt-1">
             Search by hospital name to see payment incidents.
           </p>
@@ -72,7 +72,7 @@ export default function SearchPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
-            placeholder="Hospital name / ఆసుపత్రి పేరు"
+            placeholder="Hospital name"
             className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <button

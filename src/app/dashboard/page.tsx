@@ -55,11 +55,11 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-2 gap-4">
           <Link href="/search" className="bg-blue-600 text-white rounded-xl p-5 hover:bg-blue-700 transition-colors">
             <div className="text-lg font-bold">Search</div>
-            <div className="text-blue-100 text-sm">ఆసుపత్రి వెతుకు</div>
+            <div className="text-blue-100 text-sm">Find hospital payment history</div>
           </Link>
           <Link href="/submit" className="bg-white border-2 border-gray-200 rounded-xl p-5 hover:border-gray-300 transition-colors">
             <div className="text-lg font-bold">Report</div>
-            <div className="text-gray-500 text-sm">నివేదించు</div>
+            <div className="text-gray-500 text-sm">Submit a payment incident</div>
           </Link>
         </div>
 

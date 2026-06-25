@@ -6,13 +6,13 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata: Metadata = {
-  title: "Pharma Credit Bureau | ఫార్మా క్రెడిట్ బ్యూరో",
+  title: "Pharma Credit Bureau",
   description: "Hyderabad pharma distributor payment incident registry",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="te" className={`${geist.variable} h-full`}>
+    <html lang="en" className={`${geist.variable} h-full`}>
       <body className="min-h-full bg-gray-50 text-gray-900 font-sans antialiased">
         <Nav />
         {children}

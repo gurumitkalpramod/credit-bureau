@@ -47,7 +47,7 @@ export default function SubmitPage() {
       <main className="min-h-screen flex items-center justify-center px-4">
         <div className="max-w-sm w-full text-center space-y-4">
           <div className="text-green-600 text-5xl">✓</div>
-          <h2 className="text-xl font-bold">Incident Reported / నివేదించబడింది</h2>
+          <h2 className="text-xl font-bold">Incident Reported</h2>
           <p className="text-gray-500 text-sm">
             Your report has been submitted. It will be reviewed and made visible to members.
           </p>
@@ -55,7 +55,7 @@ export default function SubmitPage() {
             onClick={() => { setSuccess(false); setForm({ hospitalName: "", amount: "", invoiceNumber: "", daysOverdue: "", chequeBounce: false }); }}
             className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700"
           >
-            Submit Another / మరొకటి నివేదించు
+            Submit Another
           </button>
         </div>
       </main>
@@ -66,7 +66,7 @@ export default function SubmitPage() {
     <main className="min-h-screen px-4 py-8">
       <div className="max-w-lg mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Report Incident / సమస్య నివేదించు</h1>
+          <h1 className="text-2xl font-bold">Report Incident</h1>
           <p className="text-gray-500 text-sm mt-1">
             Free for all members. Reports help protect other distributors.
           </p>
@@ -81,7 +81,7 @@ export default function SubmitPage() {
         <form onSubmit={submit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Hospital Name / ఆసుపత్రి పేరు *
+              Hospital Name *
             </label>
             <input
               type="text"
@@ -95,7 +95,7 @@ export default function SubmitPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Outstanding Amount (₹) / బకాయి మొత్తం *
+              Outstanding Amount (₹) *
             </label>
             <input
               type="number"
@@ -110,7 +110,7 @@ export default function SubmitPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Invoice Number / ఇన్వాయిస్ నంబర్ *
+              Invoice Number *
             </label>
             <input
               type="text"
@@ -124,7 +124,7 @@ export default function SubmitPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Days Overdue / ఎన్ని రోజులు ఆలస్యం *
+              Days Overdue *
             </label>
             <input
               type="number"
@@ -146,7 +146,7 @@ export default function SubmitPage() {
               className="h-4 w-4 text-blue-600 rounded"
             />
             <label htmlFor="chequeBounce" className="text-sm text-gray-700">
-              Cheque bounced / చెక్ బౌన్స్ అయింది
+              Cheque bounced
             </label>
           </div>
 
@@ -160,7 +160,7 @@ export default function SubmitPage() {
             disabled={loading}
             className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold disabled:opacity-50 hover:bg-blue-700 transition-colors"
           >
-            {loading ? "Submitting..." : "Submit Report / నివేదించు"}
+            {loading ? "Submitting..." : "Submit Report"}
           </button>
         </form>
       </div>

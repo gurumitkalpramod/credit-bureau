@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/search", label: "Search", te: "వెతుకు" },
-  { href: "/submit", label: "Report", te: "నివేదించు" },
-  { href: "/dashboard", label: "Dashboard", te: "డాష్‌బోర్డ్" },
+  { href: "/search", label: "Search" },
+  { href: "/submit", label: "Report" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export default function Nav() {

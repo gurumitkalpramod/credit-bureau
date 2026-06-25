@@ -61,7 +61,7 @@ export default function LoginPage() {
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="max-w-sm w-full space-y-6">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">Login / లాగిన్</h1>
+          <h1 className="text-2xl font-bold">Login</h1>
           <p className="mt-1 text-gray-500 text-sm">Enter your mobile number</p>
         </div>
 
@@ -75,7 +75,7 @@ export default function LoginPage() {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Mobile Number / మొబైల్ నంబర్
+                Mobile Number
               </label>
               <div className="flex">
                 <span className="inline-flex items-center px-3 border border-r-0 border-gray-300 bg-gray-50 text-gray-500 rounded-l-lg text-sm">
@@ -135,7 +135,7 @@ export default function LoginPage() {
             <p className="text-sm text-gray-600">New account. Enter your name to continue.</p>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Your Name / మీ పేరు
+                Your Name
               </label>
               <input
                 type="text"
